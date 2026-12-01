@@ -1,40 +1,73 @@
-<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
-<CodeBlocks_project_file>
-	<FileVersion major="1" minor="6" />
-	<Project>
-		<Option title="Ivan&apos;s requirement" />
-		<Option pch_mode="2" />
-		<Option compiler="gcc" />
-		<Build>
-			<Target title="Debug">
-				<Option output="bin/Debug/Ivan&apos;s requirement" prefix_auto="1" extension_auto="1" />
-				<Option object_output="obj/Debug/" />
-				<Option type="1" />
-				<Option compiler="gcc" />
-				<Compiler>
-					<Add option="-g" />
-				</Compiler>
-			</Target>
-			<Target title="Release">
-				<Option output="bin/Release/Ivan&apos;s requirement" prefix_auto="1" extension_auto="1" />
-				<Option object_output="obj/Release/" />
-				<Option type="1" />
-				<Option compiler="gcc" />
-				<Compiler>
-					<Add option="-O2" />
-				</Compiler>
-				<Linker>
-					<Add option="-s" />
-				</Linker>
-			</Target>
-		</Build>
-		<Compiler>
-			<Add option="-Wall" />
-			<Add option="-fexceptions" />
-		</Compiler>
-		<Unit filename="main.cpp" />
-		<Extensions>
-			<lib_finder disable_auto="1" />
-		</Extensions>
-	</Project>
-</CodeBlocks_project_file>
+#include <iostream>
+
+using namespace std;
+
+int main() {
+    string material, supplier, category;
+    int stock, used, minimum, reorderLevel, remaining, toOrder;
+    double unitPrice, totalStockValue, remainingValue, orderCost;
+
+    cout << "Warehouse Inventory System\n";
+
+    cout << "\nEnter Material Name  : ";
+    getline(cin, material);
+
+    cout << "Enter Category       : ";
+    getline(cin, category);
+
+    cout << "Enter Supplier Name  : ";
+    getline(cin, supplier);
+
+    cout << "Enter Current Stock  : ";
+    cin >> stock;
+
+    cout << "Enter Quantity Used  : ";
+    cin >> used;
+
+    cout << "Enter Minimum Stock  : ";
+    cin >> minimum;
+
+    cout << "Enter Target Stock   : ";
+    cin >> reorderLevel;
+
+    cout << "Enter Price per Unit : ";
+    cin >> unitPrice;
+
+    remaining = stock - used;
+    totalStockValue = stock * unitPrice;
+    remainingValue = remaining * unitPrice;
+    toOrder = reorderLevel - remaining;
+    orderCost = toOrder * unitPrice;
+
+    cout << "\n--- INVENTORY REPORT ---\n";
+    cout << "Material        : " << material << endl;
+    cout << "Category        : " << category << endl;
+    cout << "Supplier        : " << supplier << endl;
+    cout << "Original Stock  : " << stock << endl;
+    cout << "Quantity Used   : " << used << endl;
+    cout << "Remaining Stock : " << remaining << endl;
+    cout << "Minimum Stock   : " << minimum << endl;
+    cout << "Target Stock    : " << reorderLevel << endl;
+    cout << "Price per Unit  : " << unitPrice << endl;
+    cout << "Original Value  : " << totalStockValue << endl;
+    cout << "Remaining Value : " << remainingValue << endl;
+
+    if (remaining <= 0) {
+        cout << "\nSTATUS: OUT OF STOCK!\n";
+        cout << "Contact supplier (" << supplier << ") immediately.\n";
+        cout << "Order Quantity: " << toOrder << endl;
+        cout << "Estimated Order Cost: " << orderCost << endl;
+    } else if (remaining <= minimum) {
+        cout << "\nWARNING: LOW STOCK!\n";
+        cout << "Please reorder materials from " << supplier << ".\n";
+        cout << "Order Quantity: " << toOrder << endl;
+        cout << "Estimated Order Cost: " << orderCost << endl;
+    } else {
+        cout << "\nStock level is sufficient.\n";
+        cout << "No reorder needed right now.\n";
+    }
+
+    cout << "\nEnd of Inventory Report.\n";
+
+    return 0;
+}
